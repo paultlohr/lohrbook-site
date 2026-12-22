@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI research by Paul Lohr</title>
+<meta name="description" content="Research on AI risk, control and abundance, and When AI takes jobs, a tool that draws on it. Free to read, no sign-in.">
+<link rel="icon" type="image/png" href="../img/icon-scan-sheet.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* The apps' own look (Scan Sheet Visual Standards): grey-green paper, ink, ink-blue, one strip of spike-tape yellow. */
+:root{
+  --paper:#eef0ec; --sheet:#ffffff; --rule:#d5d9d2; --ink:#1f2328; --muted:#555c63;
+  --blue:#2b5fb8; --tape:#e7b416; --red:#d7473a;
+  --head:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15181b; --sheet:#1d2126; --rule:#2e343a; --ink:#e8eae6; --muted:#a3aab0;
+    --blue:#7ea6ec; --tape:#e7b416; --red:#ef6b5f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15181b; --sheet:#1d2126; --rule:#2e343a; --ink:#e8eae6; --muted:#a3aab0;
+  --blue:#7ea6ec; --tape:#e7b416; --red:#ef6b5f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(28px,4vw,36px)}
+p{margin:0}
+.page{max-width:1000px;margin:0 auto}
+.text{max-width:640px}
+
+header.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--rule)}
+.name{font-family:var(--head);font-weight:700;font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+header nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+header nav{align-items:center}
+header nav a.hl{color:var(--blue);font-weight:600;padding:4px 12px;border:1px solid var(--blue);border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+header nav a.hl:hover{color:var(--blue);background:color-mix(in srgb,var(--blue) 22%,transparent)}
+
+.intro{padding-block:56px 36px;display:grid;gap:18px}
+.intro .lede{font-size:20px;color:var(--muted)}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+:root[data-theme="dark"] .btn{color:#15181b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#15181b}}
+.small{font-size:15px;color:var(--muted)}
+
+.shot{margin:0;display:grid;gap:8px}
+.shot img{border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+.shot figcaption{font-size:14px;color:var(--muted)}
+
+section{padding-block:52px;border-top:1px solid var(--rule);display:grid;gap:22px}
+section:first-of-type{border-top:0}
+
+.letter{display:grid;gap:14px}
+.letter p{max-width:640px}
+.sig{font-size:15px;color:var(--muted)}
+
+.owner{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.owner > div{min-width:0}
+dl{margin:0;display:grid;gap:18px}
+dt{font-weight:600}
+dd{margin:2px 0 0;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.split > *{min-width:0}
+
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;width:34%}
+td{color:var(--muted)}
+
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:20px}
+
+ul.plain{margin:0;padding-left:20px;display:grid;gap:8px;max-width:640px}
+ul.plain li::marker{color:var(--muted)}
+
+.join{background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--tape);border-radius:6px;padding:26px;display:grid;gap:12px}
+.addr{font-family:var(--mono);font-size:16px;color:var(--ink);user-select:all}
+
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .owner,.split{grid-template-columns:1fr}
+  .intro{padding-block:40px 28px}
+}
+@media (max-width:480px){
+  th,td{display:block;width:auto;padding:0}
+  th{padding-top:12px}
+  td{padding-bottom:12px}
+}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:56px}
+.choice{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.choice p{color:var(--muted)}
+.choice .actions{margin-top:auto;padding-top:8px}
+@media (max-width:820px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <a class="name" href="../">Lohrbook</a>
+</header>
+
+<main>
+<div class="intro">
+  <h1 class="text">AI research</h1>
+  <p class="text lede">What's known about where AI is heading, and what it could mean for your job. Free to read, with no sign-in.</p>
+</div>
+
+<div class="choices">
+  <div class="choice">
+    <h2>When AI takes jobs</h2>
+    <p>Answer three questions about yourself, and see what AI could mean for you and what you can do about it. Draws on
+      the research.</p>
+    <div class="actions"><a class="btn" href="https://claude.ai/artifact/FT5bAE3aJFKR4rgDZTYcHa">Open the tool</a></div>
+  </div>
+  <div class="choice">
+    <h2>AI risk, control and abundance</h2>
+    <p>The research. December 2026. Six topics, with sources, and what's confirmed kept apart from what's claimed or a
+      guess.</p>
+    <div class="actions"><a class="btn" href="https://claude.ai/artifact/N1WKpBzChcKuWobtHv2vwZ#plain-1">Short version, 8 slides</a>
+      <a href="https://claude.ai/artifact/N1WKpBzChcKuWobtHv2vwZ">Full research</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 Paul Lohr</span>
+  <nav aria-label="Footer"><a href="mailto:paultlohr@gmail.com">Contact</a></nav>
+</footer>
+
+</div>
+</body>
+</html>
